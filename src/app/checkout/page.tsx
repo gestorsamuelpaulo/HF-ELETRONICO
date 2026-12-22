@@ -35,7 +35,7 @@ function CheckoutContent() {
   const [landmark, setLandmark] = useState("");
 
   // Pagamento apenas à entrega — sem pagamentos antecipados.
-  const paymentMethod: "cash_on_delivery" = "cash_on_delivery";
+  const paymentMethod = "cash_on_delivery" as const;
   const [customerNotes, setCustomerNotes] = useState("");
 
   const [couponCode, setCouponCode] = useState(sp.get("cupao") || "");
