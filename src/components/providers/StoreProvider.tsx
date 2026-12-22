@@ -106,6 +106,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const addToCart = useCallback(
     (product: Product, qty = 1) => {
+      if (product.is_demo) { notify("Produto de demonstração: não está disponível para compra.", "info"); return; }
       if (product.stock_quantity <= 0 && !product.allow_backorder) {
         notify("Este produto encontra-se actualmente esgotado.", "error");
         return;

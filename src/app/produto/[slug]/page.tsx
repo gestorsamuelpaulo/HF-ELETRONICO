@@ -16,7 +16,8 @@ export async function generateMetadata({
   const { product } = await getProductBySlug(slug);
   if (!product) return { title: "Produto não encontrado" };
   return {
-    title: product.meta_title || product.name,
+    title: product.is_demo ? `${product.name} (demonstração)` : product.meta_title || product.name,
+    ...(product.is_demo ? { robots: { index: false, follow: false } } : {}),
     description: product.meta_description || product.short_description,
     openGraph: {
       title: product.name,
@@ -62,10 +63,10 @@ export default async function ProductPage({
 
   return (
     <StoreLayout>
-      <script
+      {!product.is_demo && <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />}
       <ProductDetailClient
         product={product}
         related={related}

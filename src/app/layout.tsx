@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
+import { MobileNavigationFrame } from "@/components/store/MobileNavigationFrame";
 import { StoreProvider } from "@/components/providers/StoreProvider";
 
 const inter = Inter({
@@ -54,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="pt" className={`${inter.variable} ${oswald.variable}`}>
       <body className="min-h-screen bg-white text-slate-900 antialiased selection:bg-[#0066FF] selection:text-white">
-        <StoreProvider>{children}</StoreProvider>
+        <StoreProvider><MobileNavigationFrame>{children}</MobileNavigationFrame></StoreProvider>
       </body>
     </html>
   );

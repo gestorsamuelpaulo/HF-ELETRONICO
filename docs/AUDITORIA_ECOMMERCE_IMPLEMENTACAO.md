@@ -42,3 +42,13 @@ Trabalho realizado no projecto existente, sem substituir a aplicação. A loja e
 - A imagem TechNest mencionada no pedido não foi fornecida nesta mensagem; a referência visual disponível na conversa anterior foi a loja Neptec.
 
 Não considerar a plataforma pronta para operações comerciais reais até concluir estes pontos e os testes de aceitação num ambiente isolado.
+
+## Actualização posterior: exemplos de catálogo
+
+A pedido do utilizador, os produtos existentes marcados como demonstração voltaram a ser exibidos na versão em preparação, com indicação explícita de que são exemplos e preços ilustrativos. Não podem ser adicionados ao carrinho através da interface nem encomendados através da rota de checkout actualizada. Os exemplos não apresentam formulário de avaliação nem ofertas para motores de pesquisa. A configuração anterior de ocultar todos os produtos de demonstração já não se aplica à versão em preparação.
+
+Corrigida também a sincronização de filtros quando o visitante navega entre Loja, Promoções e pesquisas sem sair da página do catálogo. Verificado no navegador: o filtro de promoções é activado e volta a ser limpo ao regressar à Loja; Categorias e Conta conduzem aos destinos esperados. Estas alterações da aplicação ainda não foram publicadas no endereço oficial.
+
+## Actualização do menu inferior
+
+O menu inferior foi movido para a moldura das páginas públicas, para continuar visível nas páginas de conta e outras que não usavam o layout da loja. A opção Promoções passa a identificar claramente o filtro aplicado e mostra uma mensagem apropriada quando não há resultados. Clicar novamente na opção repõe o filtro mesmo quando o endereço já é o mesmo. Foi acrescentado feedback imediato de navegação, pré-carregamento e estado de carregamento. Testados localmente: navegação móvel entre Início, Categorias, Loja, Promoções e Conta, repetição da selecção, voltar no navegador e comportamento sob atraso de rede; o endereço oficial não foi actualizado. O lockfile foi actualizado para permitir `npm ci`; a versão actual do Supabase JS requer Node.js 22 ou superior.

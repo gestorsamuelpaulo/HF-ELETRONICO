@@ -138,6 +138,7 @@ export function ProductDetailClient({
           <span className="font-semibold text-slate-900">{product.name}</span>
         </nav>
 
+        {product.is_demo && <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-900">Produto de demonstração. As informações e o preço são ilustrativos; não está disponível para compra.</div>}
         {/* Main Grid */}
         <div className="grid gap-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm lg:grid-cols-12">
           {/* Gallery */}
@@ -196,11 +197,12 @@ export function ProductDetailClient({
 
             {/* Pricing */}
             <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
+              {product.is_demo && <p className="mb-2 text-xs font-bold text-amber-800">Preço ilustrativo</p>}
               <div className="flex flex-wrap items-baseline gap-3">
                 <span className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                   {formatKz(effectivePrice)}
                 </span>
-                {hasDiscount && (
+                {!product.is_demo && hasDiscount && (
                   <>
                     <span className="text-lg text-slate-400 line-through">
                       {formatKz(product.sale_price)}
@@ -213,7 +215,7 @@ export function ProductDetailClient({
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
-                {isOutOfStock ? (
+                {product.is_demo ? <span className="font-semibold text-amber-800">Exemplo ilustrativo, não disponível para compra</span> : isOutOfStock ? (
                   <span className="inline-flex items-center gap-1.5 font-semibold text-red-600">
                     ● Produto actualmente esgotado
                   </span>
@@ -227,7 +229,7 @@ export function ProductDetailClient({
                     Em stock imediato ({product.stock_quantity} unidade{product.stock_quantity > 1 ? "s" : ""})
                   </span>
                 )}
-                {product.warranty_text && (
+                {!product.is_demo && product.warranty_text && (
                   <span className="inline-flex items-center gap-1 text-slate-600">
                     <ShieldCheck className="h-4 w-4 text-[#0066FF]" />
                     {product.warranty_text}
@@ -238,7 +240,7 @@ export function ProductDetailClient({
 
             {/* Quantity & Actions */}
             <div className="space-y-3">
-              {!isOutOfStock && (
+              {!product.is_demo && !isOutOfStock && (
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
                     <button
@@ -285,14 +287,14 @@ export function ProductDetailClient({
               )}
 
               <div className="flex flex-wrap gap-2.5">
-                <a
+                {!product.is_demo && <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-600/40 bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
                 >
                   <MessageCircle className="h-4 w-4" /> Solicitar Informações via WhatsApp
-                </a>
+                </a>}
 
                 <button
                   onClick={() => toggleWishlist(product.id)}
@@ -369,7 +371,7 @@ export function ProductDetailClient({
         </div>
 
         {/* Reviews */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+        {!product.is_demo && <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
           <h2 className="text-xl font-bold tracking-tight text-slate-950">
             Avaliações de Clientes ({reviews.length})
           </h2>
@@ -459,7 +461,7 @@ export function ProductDetailClient({
               </button>
             </form>
           </div>
-        </section>
+        </section>}
 
         {/* Related Products */}
         {related.length > 0 && (

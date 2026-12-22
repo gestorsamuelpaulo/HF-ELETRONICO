@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Filter, Search, SlidersHorizontal, X } from "lucide-react";
 import type { Brand, Category, Product } from "@/lib/types";
@@ -31,6 +31,30 @@ export function CatalogClient({
   const [sort, setSort] = useState(sp.get("ordenar") || "recent");
   const [page, setPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  // Keep filters in sync when navigation changes only the query string
+  // (for example Loja → Promoções or a new search from the header).
+  const searchKey = sp.toString();
+  useEffect(() => {
+    function applySearch(value: string) {
+    const params = new URLSearchParams(value);
+    setQ(params.get("q") || "");
+    setCatSlug(params.get("categoria") || "");
+    setBrandSlug(params.get("marca") || "");
+    setAvailability(params.get("disponibilidade") || "");
+    setPromoOnly(params.get("promo") === "true");
+    setNewOnly(params.get("novidades") === "true");
+    setMinPrice(params.get("min") || "");
+    setMaxPrice(params.get("max") || "");
+    setSort(params.get("ordenar") || "recent");
+    setPage(1);
+    setMobileFilterOpen(false);
+    }
+    applySearch(searchKey);
+    const onCatalogNavigation = (event: Event) => applySearch((event as CustomEvent<string>).detail || "");
+    window.addEventListener("hf:catalog-navigation", onCatalogNavigation);
+    return () => window.removeEventListener("hf:catalog-navigation", onCatalogNavigation);
+  }, [searchKey]);
 
   const pageSize = 12;
 
@@ -228,11 +252,12 @@ export function CatalogClient({
               Catálogo Oficial Angola
             </span>
             <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Loja de Equipamentos
+              {promoOnly ? "Promoções" : "Loja de Equipamentos"}
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500" role="status">
               {filtered.length} produto(s) encontrado(s) • Preços em Kwanzas (Kz / AOA)
             </p>
+            {promoOnly && filtered.some((p) => p.is_demo) && <p className="mt-2 text-xs font-medium text-amber-800">Os produtos assinalados como demonstração têm preços ilustrativos e não estão disponíveis para compra.</p>}
           </div>
 
           <div className="flex items-center gap-3">
@@ -275,10 +300,10 @@ export function CatalogClient({
             {paginated.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center px-6 shadow-sm">
                 <p className="text-xl font-bold text-slate-900">
-                  Nenhum produto encontrado
+                  {promoOnly ? "Não há promoções para mostrar" : "Nenhum produto encontrado"}
                 </p>
                 <p className="mt-2 text-sm text-slate-500">
-                  Tente ajustar os filtros ou pesquisar por outro modelo ou marca.
+                  {promoOnly ? "Pode consultar o catálogo completo enquanto não houver promoções disponíveis." : "Tente ajustar os filtros ou pesquisar por outro modelo ou marca."}
                 </p>
                 <button
                   onClick={resetFilters}
@@ -325,12 +350,14 @@ export function CatalogClient({
                 <span className="text-lg font-bold text-slate-900">Filtros</span>
                 <button
                   onClick={() => setMobileFilterOpen(false)}
+                  aria-label="Fechar filtros"
                   className="rounded p-1 text-slate-500 hover:text-slate-900"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
               {filterSidebar}
+              <button type="button" onClick={() => setMobileFilterOpen(false)} className="mt-5 w-full rounded-xl bg-[#0066FF] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0052CC]">Ver resultados</button>
             </div>
           </div>
         )}

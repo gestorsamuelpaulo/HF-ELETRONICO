@@ -38,17 +38,18 @@ export function ProductCard({
         {/* Top Bar: Badges Left + Actions Right */}
         <div className="mb-1.5 flex min-h-[28px] items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1">
-            {hasDiscount && (
+            {product.is_demo && <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">Demonstração</span>}
+            {!product.is_demo && hasDiscount && (
               <span className="rounded-md bg-[#0066FF] px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm">
                 -{discountPct}%
               </span>
             )}
-            {!hasDiscount && product.is_new && (
+            {!product.is_demo && !hasDiscount && product.is_new && (
               <span className="rounded-md bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
                 Novo
               </span>
             )}
-            {isOutOfStock && (
+            {!product.is_demo && isOutOfStock && (
               <span className="rounded-md bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                 Esgotado
               </span>
@@ -106,14 +107,15 @@ export function ProductCard({
           {product.name}
         </Link>
 
-        <p className="mt-2 text-[11px] text-slate-500">{product.brand?.name || "Tecnologia"} · <span className={isOutOfStock ? "text-red-700" : isOnOrder ? "text-amber-700" : "text-emerald-700"}>{isOutOfStock ? "Esgotado" : isOnOrder ? "Por encomenda" : "Em stock"}</span></p>
+        <p className="mt-2 text-[11px] text-slate-500">{product.is_demo ? "Exemplo ilustrativo · Não disponível para compra" : <>{product.brand?.name || "Tecnologia"} · <span className={isOutOfStock ? "text-red-700" : isOnOrder ? "text-amber-700" : "text-emerald-700"}>{isOutOfStock ? "Esgotado" : isOnOrder ? "Por encomenda" : "Em stock"}</span></>}</p>
 
         {/* Price */}
+        {product.is_demo && <p className="mt-2 text-[10px] font-semibold text-amber-800">Preço ilustrativo</p>}
         <div className="mt-auto pt-2 flex min-h-[36px] flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
           <span className="whitespace-nowrap text-[14px] sm:text-[15px] font-extrabold tracking-tight text-slate-950">
             {formatKz(effectivePrice)}
           </span>
-          {hasDiscount && (
+          {!product.is_demo && hasDiscount && (
             <span className="whitespace-nowrap text-[11px] text-slate-400 line-through">
               {formatKz(product.sale_price)}
             </span>
@@ -122,7 +124,9 @@ export function ProductCard({
 
         {/* Action CTA */}
         <div className="mt-2.5 flex items-center gap-1.5">
-          {isOutOfStock ? (
+          {product.is_demo ? (
+            <Link href={`/produto/${product.slug}`} className="flex flex-1 items-center justify-center rounded-md border border-slate-300 bg-slate-50 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">Ver exemplo</Link>
+          ) : isOutOfStock ? (
             <a
               href={buildWhatsAppUrl(
                 whatsappNumber,

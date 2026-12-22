@@ -182,7 +182,6 @@ export async function getPublishedProducts(filters?: {
       { count: "exact" }
     )
     .eq("status", "published")
-    .eq("is_demo", false)
     .is("deleted_at", null);
 
   if (filters?.q) {
@@ -279,7 +278,6 @@ export async function getProductBySlug(slug: string): Promise<{
     )
     .eq("slug", slug)
     .eq("status", "published")
-    .eq("is_demo", false)
     .is("deleted_at", null)
     .maybeSingle();
 
@@ -303,8 +301,7 @@ export async function getProductBySlug(slug: string): Promise<{
         "id, name, slug, sku, short_description, description, category_id, brand_id, sale_price, promo_price, stock_quantity, min_stock, allow_backorder, status, availability_status, is_featured, is_bestseller, is_new, is_promo, is_demo, warranty_months, warranty_text, weight_kg, dimensions, specs, meta_title, meta_description, sales_count, views_count, created_at, updated_at, categories(id, name, slug), brands(id, name, slug), product_images(id, product_id, url, alt_text, sort_order, is_primary)"
       )
       .eq("status", "published")
-      .eq("is_demo", false)
-      .is("deleted_at", null)
+        .is("deleted_at", null)
       .neq("id", product.id)
       .or(`category_id.eq.${product.category_id},brand_id.eq.${product.brand_id}`)
       .limit(4),
@@ -319,7 +316,7 @@ export async function getProductBySlug(slug: string): Promise<{
   return {
     product,
     related: (relatedRows || []).map((r) => mapPublicProduct(r as unknown as Record<string, unknown>)),
-    reviews: reviewRows || [],
+    reviews: product.is_demo ? [] : reviewRows || [],
   };
 }
 
