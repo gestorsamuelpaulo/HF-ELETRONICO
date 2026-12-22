@@ -21,22 +21,37 @@ function LoginForm() {
     setLoading(true);
     setError("");
 
-    const supabase = createClient();
-    const { data, error: authErr } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
+    try {
+      const supabase = createClient();
+      // Evita ficar preso em "A autenticar..." se a ligação ao Supabase
+      // demorar demasiado (rede lenta ou lock de sessão).
+      const authPromise = supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      const timeout = new Promise<never>((_, reject) =>
+        setTimeout(
+          () => reject(new Error("A ligação ao servidor está a demorar demasiado. Verifique a internet e tente novamente.")),
+          20000
+        )
+      );
+      const { data, error: authErr } = await Promise.race([authPromise, timeout]);
 
-    if (authErr || !data.user) {
-      // Mostra a causa específica (ex.: "Invalid login credentials",
-      // "Email not confirmed", "Invalid API key") para facilitar o diagnóstico.
-      setError(authErr?.message || "Credenciais inválidas. Verifique o e-mail e a palavra-passe.");
+      if (authErr || !data.user) {
+        // Mostra a causa específica (ex.: "Invalid login credentials",
+        // "Email not confirmed", "Invalid API key") para facilitar o diagnóstico.
+        setError(authErr?.message || "Credenciais inválidas. Verifique o e-mail e a palavra-passe.");
+        return;
+      }
+
       setLoading(false);
-      return;
+      router.push(nextUrl);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Erro de comunicação ao iniciar sessão. Tente novamente.");
+    } finally {
+      setLoading(false);
     }
-
-    router.push(nextUrl);
-    router.refresh();
   }
 
   return (
