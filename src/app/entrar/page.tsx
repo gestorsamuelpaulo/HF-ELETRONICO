@@ -28,7 +28,9 @@ function LoginForm() {
     });
 
     if (authErr || !data.user) {
-      setError("Credenciais inválidas. Verifique o e-mail e a palavra-passe.");
+      // Mostra a causa específica (ex.: "Invalid login credentials",
+      // "Email not confirmed", "Invalid API key") para facilitar o diagnóstico.
+      setError(authErr?.message || "Credenciais inválidas. Verifique o e-mail e a palavra-passe.");
       setLoading(false);
       return;
     }
