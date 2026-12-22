@@ -1,0 +1,7 @@
+CODIGO-FONTE DO SITE HF ELETRONICO
+
+Este pacote nao inclui credenciais nem ficheiros .env. O projecto usa Next.js e Supabase e nao e um site HTML autonomo. Configure as variaveis indicadas em .env.example e ligue aos servicos existentes. Nao publique credenciais.
+
+Por seguranca foram omitidos os scripts de seed e testes e o guia administrativo que continham credenciais de contas. Nao execute seed sobre a base de producao.
+
+A plataforma ainda nao esta aprovada para operacao comercial: faltam testes completos de encomendas e proteccao contra duplicacoes. Os produtos existentes estao marcados como demonstracao e nao aparecem no catalogo desta versao. Consulte docs/AUDITORIA_ECOMMERCE_IMPLEMENTACAO.md antes de publicar.
