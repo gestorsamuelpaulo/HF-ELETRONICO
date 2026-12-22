@@ -36,7 +36,7 @@ export function StoreFooter({ settings }: { settings: StoreSettings }) {
             </Link>
 
             <p className="text-xs leading-relaxed text-slate-400">
-              Equipamentos informáticos originais, servidores, impressoras e periféricos com garantia oficial e entrega em Angola.
+              Equipamentos informáticos originais, servidores, impressoras e periféricos com garantia oficial, entrega apenas em Cabinda e pagamento à entrega.
             </p>
 
             <div className="space-y-1.5 text-xs text-slate-400">

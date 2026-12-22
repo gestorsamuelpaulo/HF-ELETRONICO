@@ -7,8 +7,10 @@ export const checkoutSchema = z.object({
   email: z.string().email("Informe um e-mail válido.").or(z.literal("")),
   nif: z.string().optional().default(""),
   delivery_method: z.enum(["home_delivery", "store_pickup"]),
-  payment_method: z.enum(["bank_transfer", "cash_on_delivery", "multicaixa_express", "store_payment"]),
-  province: z.string().optional().default("Cabinda"),
+  // Pagamento apenas à entrega — sem pagamentos antecipados.
+  payment_method: z.literal("cash_on_delivery"),
+  // Entregas apenas em Cabinda.
+  province: z.literal("Cabinda").default("Cabinda"),
   municipality: z.string().optional().default(""),
   neighborhood: z.string().optional().default(""),
   street_address: z.string().optional().default(""),

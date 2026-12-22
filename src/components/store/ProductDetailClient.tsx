@@ -323,10 +323,10 @@ export function ProductDetailClient({
             <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs text-slate-600 space-y-2">
               <div className="flex items-center gap-2 font-semibold text-slate-900">
                 <Truck className="h-4 w-4 text-[#0066FF]" />
-                <span>Levantamento gratuito no Bairro 1.º de Maio ou entrega em Cabinda e províncias.</span>
+                <span>Levantamento gratuito no Bairro 1.º de Maio ou entrega ao domicílio apenas em Cabinda.</span>
               </div>
               <p>
-                Pagamentos aceites: Transferência Bancária, Multicaixa Express (sob validação), Pagamento na Entrega ou em Loja.
+                Pagamento apenas à entrega (em Cabinda). Sem pagamentos antecipados.
               </p>
             </div>
           </div>

@@ -15,7 +15,7 @@ const DEFAULT_SETTINGS: StoreSettings = {
     brand_display_name: "HF ELETRÓNICO",
     tagline: "Loja de Computadores & Tecnologia Profissional",
     logo_url: "/images/hf-logo.png",
-    promo_bar_text: "Entregas em Cabinda • Garantia oficial e assistência directa • Bairro 1.º de Maio, Cabinda",
+    promo_bar_text: "Entregas em Cabinda • Pagamento à entrega • Garantia oficial e assistência directa • Bairro 1.º de Maio, Cabinda",
   },
   store_contacts: {
     phone_primary: "+244 940 085 829",
@@ -34,33 +34,37 @@ const DEFAULT_SETTINGS: StoreSettings = {
       store_pickup: { enabled: true, label: "Levantamento na Loja (Bairro 1.º de Maio, Cabinda)", cost: 0 },
       home_delivery: {
         enabled: true,
-        label: "Entrega ao Domicílio (Cabinda / Províncias)",
+        // Entregas apenas em Cabinda.
+        label: "Entrega ao Domicílio (apenas Cabinda)",
         default_cost_cabinda: 3500,
         default_cost_luanda: 3500,
-        default_cost_provinces: 8500,
+        default_cost_provinces: 3500,
         free_over: 450000,
       },
     },
+    // Pagamento apenas à entrega (em Cabinda). Os restantes métodos ficam
+    // desactivados por predefinição; o servidor só aceita cash_on_delivery.
     payment_methods: {
       bank_transfer: {
-        enabled: true,
+        enabled: false,
         label: "Transferência Bancária (IBAN)",
-        instructions: "Envie o comprovativo para validação administrativa antes do envio.",
+        instructions: "Método indisponível: o pagamento é feito apenas à entrega.",
       },
       multicaixa_express: {
-        enabled: true,
+        enabled: false,
         label: "Multicaixa Express (Sob confirmação)",
-        instructions: "A nossa equipa confirmará a referência de pagamento após o registo.",
+        instructions: "Método indisponível: o pagamento é feito apenas à entrega.",
       },
       cash_on_delivery: {
         enabled: true,
-        label: "Pagamento na Entrega (Cabinda)",
-        instructions: "Disponível para zonas elegíveis em Cabinda.",
+        label: "Pagamento à Entrega (apenas Cabinda)",
+        instructions:
+          "Pague apenas quando receber o produto, em Cabinda (entrega ao domicílio ou levantamento na loja). Sem pagamentos antecipados.",
       },
       store_payment: {
-        enabled: true,
+        enabled: false,
         label: "Pagamento no Levantamento em Loja",
-        instructions: "Pague presencialmente ao levantar no Bairro 1.º de Maio.",
+        instructions: "Use o Pagamento à Entrega ao levantar o produto na loja.",
       },
     },
     stock_policy: "deduct_on_order",

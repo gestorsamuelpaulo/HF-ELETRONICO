@@ -14,6 +14,13 @@ export async function POST(request: NextRequest) {
     }
 
     const d = parsed.data;
+    // Política comercial: entregas apenas em Cabinda e pagamento apenas à entrega.
+    if (d.province !== "Cabinda") {
+      return NextResponse.json({ error: "Entregas apenas em Cabinda." }, { status: 400 });
+    }
+    if (d.payment_method !== "cash_on_delivery") {
+      return NextResponse.json({ error: "O pagamento é feito apenas à entrega." }, { status: 400 });
+    }
     if (d.delivery_method === "home_delivery" && (!d.street_address || d.street_address.trim().length < 4)) {
       return NextResponse.json(
         { error: "Informe o endereço completo para entrega ao domicílio." },
@@ -57,18 +64,11 @@ export async function POST(request: NextRequest) {
 
     let shippingCost = 0;
     if (d.delivery_method === "home_delivery") {
-      if (estimatedSubtotal >= (deliveryCfg.home_delivery.free_over || 450000)) {
-        shippingCost = 0;
-      } else {
-        const localCabindaCost =
-          deliveryCfg.home_delivery.default_cost_cabinda ??
-          deliveryCfg.home_delivery.default_cost_luanda ??
-          3500;
-        shippingCost =
-          (d.province || "Cabinda").toLowerCase() === "cabinda"
-            ? localCabindaCost
-            : deliveryCfg.home_delivery.default_cost_provinces;
-      }
+      // Entregas apenas em Cabinda: custo único de Cabinda.
+      shippingCost =
+        estimatedSubtotal >= (deliveryCfg.home_delivery.free_over || 450000)
+          ? 0
+          : deliveryCfg.home_delivery.default_cost_cabinda ?? 3500;
     }
 
     const { data: orderRes, error: orderErr } = await admin.rpc("create_order_atomic", {

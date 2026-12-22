@@ -12,7 +12,7 @@ const PILLARS = {
     title: "Visão",
     subtitle: "Referência Tecnológica Regional",
     description:
-      "Ser a referência líder em soluções informáticas, hardware corporativo e assistência técnica em Cabinda e em todo o território angolano, reconhecida pela fiabilidade dos equipamentos e pela confiança duradoura dos nossos clientes.",
+      "Ser a referência líder em soluções informáticas, hardware corporativo e assistência técnica em Cabinda, reconhecida pela fiabilidade dos equipamentos e pela confiança duradoura dos nossos clientes.",
   },
   missao: {
     title: "Missão",
@@ -38,7 +38,7 @@ const PILLARS = {
       },
       {
         label: "Compromisso pós-venda",
-        detail: "Assistência dedicada e entregas rápidas em Cabinda e províncias.",
+        detail: "Assistência dedicada e entregas rápidas apenas em Cabinda, com pagamento à entrega.",
       },
     ],
   },

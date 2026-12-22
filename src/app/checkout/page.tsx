@@ -14,7 +14,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
-import { ANGOLA_PROVINCES, buildWhatsAppUrl, formatKz } from "@/lib/format";
+import { buildWhatsAppUrl, formatKz } from "@/lib/format";
 
 function CheckoutContent() {
   const sp = useSearchParams();
@@ -27,15 +27,15 @@ function CheckoutContent() {
   const [nif, setNif] = useState("");
 
   const [deliveryMethod, setDeliveryMethod] = useState<"store_pickup" | "home_delivery">("store_pickup");
-  const [province, setProvince] = useState("Cabinda");
+  // Entregas apenas em Cabinda.
+  const province = "Cabinda";
   const [municipality, setMunicipality] = useState("Cabinda");
   const [neighborhood, setNeighborhood] = useState("");
   const [streetAddress, setStreetAddress] = useState("");
   const [landmark, setLandmark] = useState("");
 
-  const [paymentMethod, setPaymentMethod] = useState<
-    "bank_transfer" | "multicaixa_express" | "cash_on_delivery" | "store_payment"
-  >("bank_transfer");
+  // Pagamento apenas à entrega — sem pagamentos antecipados.
+  const paymentMethod: "cash_on_delivery" = "cash_on_delivery";
   const [customerNotes, setCustomerNotes] = useState("");
 
   const [couponCode, setCouponCode] = useState(sp.get("cupao") || "");
@@ -53,13 +53,7 @@ function CheckoutContent() {
   } | null>(null);
 
   const shippingCost =
-    deliveryMethod === "store_pickup"
-      ? 0
-      : cartSubtotal >= 450000
-        ? 0
-        : province.toLowerCase() === "cabinda"
-          ? 3500
-          : 8500;
+    deliveryMethod === "store_pickup" ? 0 : cartSubtotal >= 450000 ? 0 : 3500;
 
   const discountAmount = appliedCoupon?.discount_amount || 0;
   const totalEstimated = Math.max(0, cartSubtotal - discountAmount + shippingCost);
@@ -136,7 +130,7 @@ function CheckoutContent() {
   if (orderResult) {
     const waConfirmUrl = buildWhatsAppUrl(
       "244940085829",
-      `Olá HF ELETRÓNICO! Acabei de registar a encomenda *${orderResult.order_number}* no valor de *${formatKz(orderResult.total)}* em nome de ${fullName}. Gostaria de confirmar os passos de pagamento/entrega.`
+      `Olá HF ELETRÓNICO! Acabei de registar a encomenda *${orderResult.order_number}* no valor de *${formatKz(orderResult.total)}* em nome de ${fullName}. Gostaria de confirmar os passos de entrega em Cabinda (pagamento à entrega).`
     );
 
     return (
@@ -159,9 +153,11 @@ function CheckoutContent() {
           <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 text-left text-sm space-y-2">
             <div className="flex justify-between text-slate-500">
               <span>Estado actual</span>
-              <span className="font-bold text-amber-600 uppercase">
-                {orderResult.status === "awaiting_payment" ? "Aguardando pagamento" : "Pendente de confirmação"}
-              </span>
+              <span className="font-bold text-amber-600 uppercase">Pendente de confirmação</span>
+            </div>
+            <div className="flex justify-between text-slate-500">
+              <span>Método de Pagamento</span>
+              <span className="font-semibold text-slate-900">Pagamento à Entrega (Cabinda)</span>
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Subtotal</span>
@@ -184,8 +180,8 @@ function CheckoutContent() {
           </div>
 
           <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-left text-xs text-slate-700 leading-relaxed">
-            <strong className="block text-slate-900 mb-1">Importante sobre a validação do pagamento:</strong>
-            Por segurança comercial, nenhum pagamento é confirmado automaticamente sem verificação real. Caso tenha seleccionado Transferência Bancária ou Multicaixa Express, envie o comprovativo via WhatsApp citando a referência <strong>{orderResult.order_number}</strong>.
+            <strong className="block text-slate-900 mb-1">Pagamento apenas à entrega (Cabinda):</strong>
+            Pague apenas quando o produto chegar às suas mãos — ao domicílio ou no levantamento na loja. Não é necessário nenhum pagamento antecipado. A nossa equipa confirma a encomenda <strong>{orderResult.order_number}</strong> por telefone/WhatsApp antes da entrega.
           </div>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -221,7 +217,7 @@ function CheckoutContent() {
         Finalizar Encomenda
       </h1>
       <p className="mt-1 text-sm text-slate-500">
-        Preencha os seus dados para reservar o stock e registar a sua encomenda com segurança.
+        Preencha os seus dados para reservar o stock e registar a sua encomenda. Entregas apenas em Cabinda, com pagamento à entrega.
       </p>
 
       {cart.length === 0 ? (
@@ -322,7 +318,7 @@ function CheckoutContent() {
                   <div>
                     <p className="text-sm font-bold text-slate-900">Entrega ao Domicílio</p>
                     <p className="text-xs text-slate-500">
-                      {cartSubtotal >= 450000 ? "Grátis (acima de 450.000 Kz)" : "Cabinda: 3.500 Kz | Outras Províncias: 8.500 Kz"}
+                      {cartSubtotal >= 450000 ? "Grátis (acima de 450.000 Kz)" : "Apenas Cabinda: 3.500 Kz"}
                     </p>
                   </div>
                 </button>
@@ -331,16 +327,12 @@ function CheckoutContent() {
               {deliveryMethod === "home_delivery" && (
                 <div className="grid gap-4 pt-2 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-600">Província *</label>
-                    <select
-                      value={province}
-                      onChange={(e) => setProvince(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 py-2.5 text-sm text-slate-900"
-                    >
-                      {ANGOLA_PROVINCES.map((p) => (
-                        <option key={p} value={p}>{p}</option>
-                      ))}
-                    </select>
+                    <label className="mb-1 block text-xs font-medium text-slate-600">Província</label>
+                    <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900">
+                      <MapPin className="h-4 w-4 shrink-0 text-[#0066FF]" />
+                      <span className="font-semibold">Cabinda</span>
+                      <span className="text-xs text-slate-500">única área de entrega</span>
+                    </div>
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-medium text-slate-600">Município *</label>
@@ -392,50 +384,24 @@ function CheckoutContent() {
               )}
             </div>
 
-            {/* Payment */}
+            {/* Payment — apenas à entrega */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
               <h2 className="text-lg font-bold text-slate-950">3. Método de Pagamento</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {[
-                  {
-                    id: "bank_transfer",
-                    title: "Transferência Bancária",
-                    desc: "Sujeito a envio de comprovativo e validação.",
-                  },
-                  {
-                    id: "multicaixa_express",
-                    title: "Multicaixa Express",
-                    desc: "Confirmação de referência via atendimento.",
-                  },
-                  {
-                    id: "cash_on_delivery",
-                    title: "Pagamento na Entrega",
-                    desc: "Disponível para entregas em Cabinda.",
-                  },
-                  {
-                    id: "store_payment",
-                    title: "Pagar na Loja",
-                    desc: "Pagamento presencial no levantamento.",
-                  },
-                ].map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setPaymentMethod(m.id as typeof paymentMethod)}
-                    className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
-                      paymentMethod === m.id
-                        ? "border-[#0066FF] bg-blue-50/70"
-                        : "border-slate-200 bg-[#F8FAFC] hover:border-slate-300"
-                    }`}
-                  >
-                    <CreditCard className="h-5 w-5 shrink-0 text-[#0066FF] mt-0.5" />
-                    <div>
-                      <p className="text-sm font-bold text-slate-900">{m.title}</p>
-                      <p className="text-xs text-slate-500">{m.desc}</p>
-                    </div>
-                  </button>
-                ))}
+              <div className="rounded-xl border border-[#0066FF] bg-blue-50/70 p-4">
+                <div className="flex items-start gap-3">
+                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-[#0066FF]" />
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">Pagamento à Entrega — Cabinda</p>
+                    <p className="text-xs text-slate-500">
+                      Pague apenas quando receber o produto, ao domicílio ou no levantamento na loja.
+                      Sem pagamentos antecipados, transferências ou Multicaixa.
+                    </p>
+                  </div>
+                </div>
               </div>
+              <p className="text-xs text-slate-500">
+                Entregas e levantamentos apenas em Cabinda. O pagamento é feito no momento da entrega do produto.
+              </p>
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-600">Observações adicionais</label>

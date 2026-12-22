@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Cpu, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Banknote, Cpu, ShieldCheck, Truck } from "lucide-react";
 import type { Banner } from "@/lib/types";
 
 const DEFAULT_SLIDES: Banner[] = [
@@ -143,6 +143,16 @@ export function HeroShowcase({
               <div className="text-[11px] leading-tight drop-shadow-sm">
                 <span className="block font-semibold text-white">Entrega</span>
                 <span className="text-slate-300">Rápida em Cabinda</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#050C1B]/50 text-slate-100 backdrop-blur-sm">
+                <Banknote className="h-4 w-4" />
+              </div>
+              <div className="text-[11px] leading-tight drop-shadow-sm">
+                <span className="block font-semibold text-white">Pagamento</span>
+                <span className="text-slate-300">À entrega</span>
               </div>
             </div>
           </div>
