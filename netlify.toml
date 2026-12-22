@@ -1,0 +1,13 @@
+# Configuração Netlify — HF ELETRÓNICO (Next.js 15 + Supabase)
+# Usada quando o projecto é importado do GitHub (Add new site > Import existing project).
+# O plugin @netlify/plugin-nextjs fornece o runtime serverless do Next.js.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
