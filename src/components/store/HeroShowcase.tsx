@@ -47,8 +47,16 @@ export function HeroShowcase({
 }) {
   const slides = banners.length > 0 ? banners : DEFAULT_SLIDES;
   const [idx, setIdx] = useState(0);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
   const activeIdx = idx % slides.length;
   const activeBanner = slides[activeIdx] || DEFAULT_SLIDES[0];
+
+  // Se a URL pública do Supabase falhar, recai para a cópia local em
+  // public/images/banners/ (servida pelo próprio Next.js).
+  const localFallback = (url: string) => {
+    const file = url.split("/").pop() || "";
+    return /\/banners\//.test(url) && file ? `/images/banners/${file}` : url;
+  };
 
   useEffect(() => {
     if (slides.length <= 1) return;
@@ -59,23 +67,29 @@ export function HeroShowcase({
   }, [slides.length]);
 
   return (
-    <section className="relative flex min-h-[360px] flex-col justify-between overflow-hidden bg-[#050C1B] text-white sm:min-h-[420px]">
+    <section className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-[#050C1B] text-white sm:min-h-[520px] lg:min-h-[600px]">
       {/* Full-Bleed Background Image across ALL viewports so text always sits over the image */}
       <div className="pointer-events-none absolute inset-0">
         {slides.map((slide, i) => (
           <img
             key={slide.id}
-            src={slide.image_url}
+            src={failed[slide.id] ? localFallback(slide.image_url) : slide.image_url}
             alt={slide.title}
-            className={`absolute inset-0 h-full w-full object-cover object-[76%_50%] transition-opacity duration-500 sm:object-[72%_50%] lg:scale-105 lg:object-[64%_50%] ${
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            fetchPriority={i === 0 ? "high" : "auto"}
+            onError={() => {
+              if (!failed[slide.id]) setFailed((prev) => ({ ...prev, [slide.id]: true }));
+            }}
+            className={`absolute inset-0 h-full w-full object-cover object-[78%_50%] transition-opacity duration-500 sm:object-[72%_50%] lg:object-[66%_50%] ${
               i === activeIdx ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
 
         {/* Translucent gradient overlay: preserves the glowing hardware behind text while ensuring sharp readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050C1B]/85 via-[#050C1B]/55 to-[#050C1B]/20 lg:via-[#050C1B]/45 lg:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050C1B]/80 via-transparent to-[#050C1B]/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050C1B]/80 via-[#050C1B]/45 to-[#050C1B]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050C1B]/70 via-transparent to-[#050C1B]/30" />
       </div>
 
       {/* Right-top tagline */}
@@ -84,7 +98,7 @@ export function HeroShowcase({
       </span>
 
       {/* Hero Foreground Content Over Image */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 items-center px-4 sm:px-6 lg:px-8">
         <div className="max-w-[560px] py-10 sm:py-12 lg:py-14">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-blue-300 drop-shadow-sm">
             {activeBanner.badge_text || "PORTÁTEIS & MONITORES • CABINDA"}

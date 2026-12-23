@@ -94,26 +94,7 @@ export const ORDER_STATUS_META: Record<
   },
 };
 
-export const ANGOLA_PROVINCES = [
-  "Cabinda",
-  "Bengo",
-  "Benguela",
-  "Bié",
-  "Cuando Cubango",
-  "Cuanza Norte",
-  "Cuanza Sul",
-  "Cunene",
-  "Huambo",
-  "Huíla",
-  "Luanda",
-  "Lunda Norte",
-  "Lunda Sul",
-  "Malanje",
-  "Moxico",
-  "Namibe",
-  "Uíge",
-  "Zaire",
-];
+// Entregas apenas em Cabinda — não há lista de províncias para escolher.
 
 // Simple safe markdown to HTML converter (escapes raw HTML to prevent XSS!)
 export function markdownToSafeHtml(md: string): string {

@@ -119,8 +119,8 @@ export function ConfiguracoesClient() {
               onChange={(e) =>
                 setCheckout({
                   ...checkout,
+                  // Entregas apenas em Cabinda: não há taxa para Luanda/outras províncias.
                   default_shipping_cabinda: Number(e.target.value),
-                  default_shipping_luanda: Number(e.target.value),
                 })
               }
               className="w-full rounded-lg border border-zinc-800 bg-black px-3 py-2 text-white"
@@ -135,23 +135,11 @@ export function ConfiguracoesClient() {
               className="w-full rounded-lg border border-zinc-800 bg-black px-3 py-2 text-white"
             />
           </div>
-          <div>
-            <label className="mb-1 block text-zinc-400">Telefone Multicaixa Express</label>
-            <input
-              value={String(checkout.multicaixa_express_phone || "")}
-              onChange={(e) => setCheckout({ ...checkout, multicaixa_express_phone: e.target.value })}
-              className="w-full rounded-lg border border-zinc-800 bg-black px-3 py-2 text-white"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-zinc-400">IBAN / Instruções Bancárias</label>
-            <input
-              value={String(checkout.bank_transfer_instructions || "")}
-              onChange={(e) => setCheckout({ ...checkout, bank_transfer_instructions: e.target.value })}
-              className="w-full rounded-lg border border-zinc-800 bg-black px-3 py-2 text-white"
-            />
-          </div>
         </div>
+        <p className="text-zinc-400">
+          Política comercial: entregas apenas em Cabinda e pagamento apenas à entrega. Sem
+          transferências bancárias, Multicaixa Express nem pagamentos antecipados.
+        </p>
         <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg bg-electric px-5 py-2.5 font-bold uppercase text-white">
           <Save className="h-4 w-4" /> Guardar Checkout
         </button>
